@@ -23,17 +23,11 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
    - Error: `User already exists`.
    - Solution: Checked the database and verified that the user did not exist before making the request.
 
-
-5. **Geolocation disabled in browser**.  
-   - Error: `Geolocation is turned off for this page`.
-   - Solution: Geolocation permissions were enabled in the browser.
-
 ## Solutions Implemented
 1. Configure and restart `Tomcat` until it is working properly.
 2. Successful deployment of `Geocitizen` in Tomcat, ensuring that files are correctly located.
 3. Verification and execution of `Liquibase` to guarantee a functional database.
 4. API testing using `curl` to validate endpoints such as `/map`, `/auth/signUp` and `/users`.
-5. Enabling geolocation to avoid blocking map functionality.
 
 ## Next Steps
 - Resolve authentication issue in the login API.
