@@ -8,7 +8,8 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 5. **JDK 11 o superior**
 
 ## Blockers Encountered
-1. **Tomcat did not start correctly** 
+### **Tomcat did not start correctly** 
+
    - Error: `Failed to start tomcat.service`.
 
  **Solution:**
@@ -17,7 +18,8 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 - Checked the permissions of the startup scripts in Tomcat and executed them with `sudo chmod +x /opt/tomcat/apache-tomcat-9.0.100/bin/*.sh`.
 - Finally, Tomcat was restarted with `sudo systemctl restart tomcat`.
 
-2. **Application in status 404 after deployment**.  
+### **Application in status 404 after deployment**. 
+ 
    - Error: `HTTP Status 404 - Not Found`.
 
   **Solution:**  
@@ -26,7 +28,8 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 - It was confirmed that Tomcat was running with `sudo systemctl status tomcat`.
 - Finally, it was tested with `curl -I http://localhost:8080/citizen/`, obtaining a `200 OK` code.
 
-3. **empty database and no initial data**.  
+### **empty database and no initial data**.
+  
    - Error: When querying `/users`, the table was empty.
 
 ** Solution:**  
@@ -34,11 +37,16 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 - Verified that the `users` table in PostgreSQL was empty.
 - The user record was tested again.
 
-4. **Could not create users in the API (`400 Bad Request`)**.  
+### **Could not create users in the API (`400 Bad Request`)**.  
+
    - Error: `User already exists`.
-   - Solution: Checked the database and verified that the user did not exist before making the request.
+
+   **Solution:**. 
+
+-Checked the database and verified that the user did not exist before making the request.
 
 ### **Database errors (Liquibase)**.
+
    -Error: No data was inserted in the database when starting the application.
 
 **Solution:**.  
