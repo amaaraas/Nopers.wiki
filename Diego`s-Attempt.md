@@ -41,7 +41,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
    - Error: `User already exists`.
 
-   **Solution:**. 
+   **Solution: ** 
 
 - Checked the database and verified that the user did not exist before making the request.
 
