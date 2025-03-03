@@ -41,7 +41,8 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
    - Error: `User already exists`.
 
-    **Solution:** 
+  **Solution:**
+ 
 
 - Checked the database and verified that the user did not exist before making the request.
 
@@ -49,7 +50,8 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
    - Error: No data was inserted in the database when starting the application.
 
- **Solution:**  
+ **Solution:** 
+ 
 - Reviewed Liquibase files (`structure.yaml`, `mainChangeLog.xml`, `data.sql`).
 - Validated the connection to PostgreSQL.
 - Manually executed data insertion in `issue_types`.
