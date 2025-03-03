@@ -32,7 +32,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
   
    - Error: When querying `/users`, the table was empty.
 
-** Solution:**  
+  ** Solution:**  
 - Reviewed the logs (`tail -50 catalina.out`) and detected the message `“User already exists”`.
 - Verified that the `users` table in PostgreSQL was empty.
 - The user record was tested again.
@@ -43,7 +43,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
    **Solution:**. 
 
--Checked the database and verified that the user did not exist before making the request.
+- Checked the database and verified that the user did not exist before making the request.
 
 ### **Database errors (Liquibase)**.
 
