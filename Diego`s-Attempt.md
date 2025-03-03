@@ -10,7 +10,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 ## Blockers Encountered
 ### **Tomcat did not start correctly** 
 
-   - Error: `Failed to start tomcat.service`.
+   -Error: `Failed to start tomcat.service`.
 
  **Solution:**
 - Checked the logs with `journalctl -xeu tomcat.service`.
@@ -20,7 +20,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
 ### **Application in status 404 after deployment**. 
  
-   - Error: `HTTP Status 404 - Not Found`.
+   -Error: `HTTP Status 404 - Not Found`.
 
   **Solution:**  
 - Verified that the `citizen.war` file was correctly deployed to `/opt/tomcat/webapps/`.
@@ -30,7 +30,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
 ### **empty database and no initial data**.
   
-   - Error: When querying `/users`, the table was empty.
+   -Error: When querying `/users`, the table was empty.
 
 ** Solution:**  
 - Reviewed the logs (`tail -50 catalina.out`) and detected the message `“User already exists”`.
@@ -39,7 +39,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
 ### **Could not create users in the API (`400 Bad Request`)**.  
 
-   - Error: `User already exists`.
+   -Error: `User already exists`.
 
    **Solution:**. 
 
