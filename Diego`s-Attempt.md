@@ -8,7 +8,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 5. **JDK 11 o superior**
 
 ## Blockers Encountered
-1. **Tomcat did not start correctly  
+1. **Tomcat did not start correctly** 
    - Error: `Failed to start tomcat.service`.
 
  **Solution:**
@@ -19,15 +19,32 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
 2. **Application in status 404 after deployment**.  
    - Error: `HTTP Status 404 - Not Found`.
-   - Solution: Verified the correct decompression of `citizen.war`, and that Tomcat deployed correctly with `catalina.out`.
+
+  **Solution:**  
+- Verified that the `citizen.war` file was correctly deployed to `/opt/tomcat/webapps/`.
+- Reviewed Tomcat logs with `sudo tail -50 /opt/tomcat/apache-tomcat-9.0.100/logs/catalina.out`.
+- It was confirmed that Tomcat was running with `sudo systemctl status tomcat`.
+- Finally, it was tested with `curl -I http://localhost:8080/citizen/`, obtaining a `200 OK` code.
 
 3. **empty database and no initial data**.  
    - Error: When querying `/users`, the table was empty.
-   - Solution: `Liquibase` scripts (`data.sql`, `enum-types.sql`, `structure.yaml`) were applied.
+
+** Solution:**  
+- Reviewed the logs (`tail -50 catalina.out`) and detected the message `“User already exists”`.
+- Verified that the `users` table in PostgreSQL was empty.
+- The user record was tested again.
 
 4. **Could not create users in the API (`400 Bad Request`)**.  
    - Error: `User already exists`.
    - Solution: Checked the database and verified that the user did not exist before making the request.
+
+5. **Database errors (Liquibase)**.
+   -Error: No data was inserted in the database when starting the application.
+
+**Solution:**.  
+- Reviewed Liquibase files (`structure.yaml`, `mainChangeLog.xml`, `data.sql`).
+- Validated the connection to PostgreSQL.
+- Manually executed data insertion in `issue_types`.
 
 ## Solutions Implemented
 1. Configure and restart `Tomcat` until it is working properly.
