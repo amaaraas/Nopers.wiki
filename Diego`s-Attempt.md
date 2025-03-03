@@ -10,6 +10,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 ## Blockers Encountered
 1. **Tomcat did not start correctly  
    - Error: `Failed to start tomcat.service`.
+
  **Solution:**
 - Checked the logs with `journalctl -xeu tomcat.service`.
 - Ran `systemctl daemon-reload`.
