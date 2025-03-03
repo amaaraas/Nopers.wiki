@@ -5,11 +5,16 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
 2. **PostgreSQL** - Database used to store the application information.
 3. **Liquibase** - Tool for database version management.
 4. **Maven** - Project object model (POM).
+5. **JDK 11 o superior**
 
 ## Blockers Encountered
 1. **Tomcat did not start correctly  
    - Error: `Failed to start tomcat.service`.
-   - Solution: Reviewed logs with `journalctl -xeu tomcat`, ran `systemctl daemon-reload` and checked permissions in `startup.sh`.
+ **Solution:**
+- Checked the logs with `journalctl -xeu tomcat.service`.
+- Ran `systemctl daemon-reload`.
+- Checked the permissions of the startup scripts in Tomcat and executed them with `sudo chmod +x /opt/tomcat/apache-tomcat-9.0.100/bin/*.sh`.
+- Finally, Tomcat was restarted with `sudo systemctl restart tomcat`.
 
 2. **Application in status 404 after deployment**.  
    - Error: `HTTP Status 404 - Not Found`.
