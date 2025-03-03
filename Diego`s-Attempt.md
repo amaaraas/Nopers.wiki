@@ -38,7 +38,7 @@ Milestone 1 - Documented Dependencies, Blockers, and Solutions
    - Error: `User already exists`.
    - Solution: Checked the database and verified that the user did not exist before making the request.
 
-5. **Database errors (Liquibase)**.
+### **Database errors (Liquibase)**.
    -Error: No data was inserted in the database when starting the application.
 
 **Solution:**.  
