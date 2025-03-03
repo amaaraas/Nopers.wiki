@@ -159,7 +159,7 @@ Liquibase command 'update' was executed successfully.
 Migrations applied to postgres10v1
 ```
 
-> [!INFO]
+> [!NOTE]
 > As it was said before, the image's Dockerfiles allow to switch branches easily on the project. This led to experiment with it quite a bit, and it showed that the migration files could be defined the two ways shown on the `liquibase-examples` folder. Which one do you think is the correct one?
 
 ### Optional: post cleaning step
