@@ -1,7 +1,7 @@
 Milestone 1 - Documented Dependencies, Blockers, and Solutions
 
 ## Dependencies
-1. **Apache Tomcat 9.0.100** - Application server where Geocitizen was deployed.
+1. **Apache Tomcat 9** - Application server where Geocitizen was deployed.
 2. **PostgreSQL** - Database used to store the application information.
 3. **Liquibase** - Tool for database version management.
 4. **Maven** - Project object model (POM).
