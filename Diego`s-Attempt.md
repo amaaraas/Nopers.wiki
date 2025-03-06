@@ -16,9 +16,18 @@
        ```bash
        sudo chmod +x /opt/tomcat/apache-tomcat-9.0.100/bin/*.sh
        ```
-     - Finally, Tomcat was restarted with:  
+     - Verified the presence of `setclasspath.sh` and restored it if missing:  
+       ```bash
+       cp /opt/tomcat/apache-tomcat-9.0.100/bin/catalina.sh /opt/tomcat/apache-tomcat-9.0.100/bin/setclasspath.sh
+       chmod +x /opt/tomcat/apache-tomcat-9.0.100/bin/setclasspath.sh
+       ```
+     - Restarted Tomcat:  
        ```bash
        sudo systemctl restart tomcat
+       ```
+     - Enabled Tomcat service:  
+       ```bash
+       sudo systemctl enable tomcat
        ```
 
 ### **2. Application in status 404 after deployment**  
@@ -66,21 +75,28 @@
 ### **6. Authentication issues with PostgreSQL (MD5 vs scram-sha-256)**  
    - **Error:** PostgreSQL rejected connections due to authentication mismatch.  
    - **Solution:**  
-     - Reviewed the `pg_hba.conf` file and updated the authentication method:  
-       ```plaintext
-       host all all 127.0.0.1/32 md5
-       host all all ::1/128 md5
+     - Reviewed the `pg_hba.conf` file and updated the authentication method if needed:  
+       ```bash
+       sudo sed -i 's/scram-sha-256/md5/g' /etc/postgresql/*/main/pg_hba.conf
        ```
      - Restarted PostgreSQL:  
        ```bash
        sudo systemctl restart postgresql
        ```
-     - Updated user password using MD5 encryption:  
+     - Verified access for the `postgres` user and reset the password if needed:  
        ```sql
-       ALTER USER geocitizen_user WITH ENCRYPTED PASSWORD '1234';
+       ALTER USER postgres PASSWORD 'admin123';
        ```
-
-## Next Steps
-- Resolve authentication issue in the login API.
-- Configure and test email sending functionality if needed.
-- Continue functionality testing on remaining endpoints.
+     - Ensured the `geocitizen_user` exists and has the correct password:  
+       ```sql
+       CREATE USER geocitizen_user WITH ENCRYPTED PASSWORD '1234';
+       ```
+     - Checked database ownership and permissions:  
+       ```sql
+       ALTER DATABASE geocitizen OWNER TO geocitizen_user;
+       GRANT ALL PRIVILEGES ON DATABASE geocitizen TO geocitizen_user;
+       ```
+     - Confirmed PostgreSQL service is active:  
+       ```bash
+       systemctl is-active --quiet postgresql || sudo systemctl restart postgresql
+       ```
